@@ -1143,7 +1143,7 @@ func thirdPartyBuffer(streamID int, playlistID string, useBackup bool, backupNum
 		// Set User-Agent
 		var args []string
 
-		for i, a := range strings.Split(options, " ") {
+		for i, a := range strings.Fields(options) {
 
 			switch bufferType {
 			case "FFMPEG":
