@@ -115,7 +115,7 @@ func makeInterfaceFromM3UOriginal(byteStream []byte) (allChannels []interface{},
 
 	if strings.Contains(content, "#EXTM3U") {
 		content = strings.Replace(content, ":-1", "", -1)
-		content = strings.Replace(content, "'", "\"", -1)
+		content = regexp.MustCompile(`='([^']*)'`).ReplaceAllString(content, `="$1"`)
 		var channels = strings.Split(content, "#EXTINF")
 
 		channels = append(channels[:0], channels[1:]...)
